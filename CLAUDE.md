@@ -50,6 +50,7 @@ src/lib/            server and shared modules
   permissions.ts    roles and access control, shared by server and client
   phone.ts          +91 validation and placeholder email helper
   rate-limit.ts     Upstash storage for Better Auth and the OTP guards
+  rate-limit.memory.ts in-memory limits used when Upstash is unreachable
   redis.ts          Upstash client
   sms.ts            OTP and application-status SMS (MSG91 when the keys are set, otherwise the server log)
   storage.ts        R2 signed upload and download links, HEAD and DELETE for documents
@@ -120,6 +121,7 @@ Seed only: `SUPER_ADMIN_PHONE`, `SUPER_ADMIN_NAME`.
 
 - tRPC has no per-user / per-IP rate-limit middleware yet. Denied permission checks are audited through `staffProcedure` in `src/trpc/init.ts`; use it (not `protectedProcedure`) for every admin procedure.
 - Approving or rejecting from the members sheet calls `purgeFullAadhaar()`, but accounts that are never decided keep their encrypted Aadhaar. Add a retention job as a safety net.
+- When Upstash is unreachable, rate limits and OTP guards fall back to per-instance memory (`src/lib/rate-limit.memory.ts`), which is weaker on Vercel. A working Upstash database is required before go-live.
 - OTPs go to the server log while MSG91 is not configured; anyone with Vercel log access can sign in as any number until it is.
 - Development only, remove before go-live: with `EXPOSE_OTP_TO_BROWSER=true` the send-OTP response carries the code in the `x-dev-otp` header and the sign-in page prints it to the browser console. Anyone can sign in as any number while it is on. Delete the flag, the header in `src/lib/auth.ts` and the `console.info` in `member-auth.tsx`.
 - `getSession()` calls `connection()` so Partial Prefetching never starts a session lookup it then abandons; protected pages stream in behind the layout's skeleton instead of being prefetched with session data.
