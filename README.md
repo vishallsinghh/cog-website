@@ -2,6 +2,8 @@
 
 Bilingual member, donation and assistance platform for The Council of Gujarat. See `CLAUDE.md` for the stack, folder structure and project rules.
 
+Live site: [www.councilofgujarat.org](https://www.councilofgujarat.org)
+
 ## Getting started
 
 1. Copy the required variables into `.env` (the full list is in `CLAUDE.md`).
