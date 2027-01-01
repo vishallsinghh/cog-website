@@ -1009,6 +1009,8 @@
       }
     },
     "logoAlt": "The Council of Gujarat",
+    "comingSoonTitle": "Member login coming soon",
+    "comingSoonText": "Member sign-in is not open yet. Please check back shortly.",
     "account": "Account",
     "progress": "Sign in progress",
     "stepOf": "Step {step} of 2 · {name}",

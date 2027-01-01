@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { AuthShowcase } from "@/components/member/auth-showcase";
-import { MemberAuth } from "@/components/member/member-auth";
 import { CONTACT } from "@/content/site";
 import { Link } from "@/i18n/navigation";
 
@@ -16,7 +15,10 @@ export default async function Page() {
                     <Link href="/" aria-label={t("backToWebsite")} className="inline-flex">
                         <Image src="/brand/cog-logo.png" alt={t("logoAlt")} width={160} height={64} priority />
                     </Link>
-                    <MemberAuth />
+                    <div className="mt-10 rounded-2xl border border-black/10 bg-white px-7 py-9 text-center">
+                        <h1 className="text-[clamp(22px,3vw,28px)] font-semibold text-ink">{t("comingSoonTitle")}</h1>
+                        <p className="mt-3 text-[15px] text-muted-ink">{t("comingSoonText")}</p>
+                    </div>
                     <p className="mt-8 text-center text-[14px] text-muted-ink">
                         {t("help")}{" "}
                         <a href={CONTACT.phoneHref} className="font-medium text-green hover:text-gold-ink">
